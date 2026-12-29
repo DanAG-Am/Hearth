@@ -1,0 +1,29 @@
+{
+  "hearth": "0.1",
+  "site": {
+    "name": "Crumb & Co. Bakery",
+    "url": "https://example.github.io/hearth/demos/bakery/",
+    "contact": "hello@crumb.example"
+  },
+  "capabilities": [
+    {
+      "id": "custom-cake-quote",
+      "description": "Quote a custom cake for a date and size",
+      "inputs": { "date": "date", "servings": "integer", "flavor": "string" },
+      "outputs": { "quote_usd": "number", "available": "boolean" },
+      "requires_confirmation": true
+    },
+    {
+      "id": "pickup-slot",
+      "description": "Reserve a pickup slot",
+      "inputs": { "date": "date", "time": "string" },
+      "outputs": { "confirmed": "boolean", "slot_id": "string" },
+      "requires_confirmation": true
+    }
+  ],
+  "policy": {
+    "policy_file": ".well-known/hearth-policy.json",
+    "max_actions_per_visit": 3
+  },
+  "handoff": { "checkout": "https://example.github.io/hearth/demos/bakery/checkout.html" }
+}

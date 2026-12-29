@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearth Visitor Agent</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="agent-layout">
+    <aside class="sidebar">
+      <a class="brand" href="../"><span class="brand-mark">H</span><span>Hearth</span></a>
+      <p class="sidebar-note">Your browser is the agent runtime. Data stays local until you approve a confirmation.</p>
+      <div class="sidebar-bottom">
+        <label for="demoPreset">Demo</label><br>
+        <select id="demoPreset" name="demo" aria-label="Choose a Hearth demo">
+          <option value="../demos/bakery/">Crumb &amp; Co. Bakery</option>
+          <option value="../demos/repair-cafe/">Second Wind Repair Cafe</option>
+          <option value="../demos/library-room/">Juniper Library</option>
+        </select>
+        <label for="siteUrl" class="custom-site-label">Custom site</label>
+        <input id="siteUrl" name="site" value="../demos/bakery/" aria-label="Custom Hearth site URL" placeholder="https://example.com/">
+      </div>
+    </aside>
+    <main class="main">
+      <header class="agent-header">
+        <div>
+          <span class="eyebrow">Visitor agent</span>
+          <h1>What can we do?</h1>
+        </div>
+        <button id="exportButton" class="ghost" type="button" aria-label="Export stored receipts">Export receipts</button>
+      </header>
+
+      <form id="goalForm" class="goal-box">
+        <label for="goal" class="hidden">What would you like to do?</label>
+        <input id="goal" name="goal" autocomplete="off" placeholder="Try: cake for 12 on January 15…" aria-label="What would you like to do?">
+        <button class="primary" type="submit">Find action</button>
+      </form>
+
+      <div class="timeline" aria-label="Task progress">
+        <div class="step active" id="step1">1. Discover</div>
+        <div class="step" id="step2">2. Quote</div>
+        <div class="step" id="step3">3. Consent</div>
+        <div class="step" id="step4">4. Receipt</div>
+      </div>
+
+      <div class="consent">
+        <section class="panel">
+          <h2>Pending action</h2>
+          <dl id="consentDetails" class="kv">
+            <dt>Site</dt><dd id="detailSite">Not connected</dd>
+            <dt>Action</dt><dd id="detailAction">Enter a goal</dd>
+            <dt>Data sent</dt><dd id="detailData">None</dd>
+            <dt>Expiry</dt><dd id="detailExpiry">—</dd>
+          </dl>
+          <div class="actions">
+            <button id="approveButton" class="primary" disabled>Approve & confirm</button>
+            <button id="declineButton" class="secondary" disabled>Decline</button>
+          </div>
+        </section>
+        <aside class="panel">
+          <h2>Policy & receipt</h2>
+          <div id="status" class="status" role="status" aria-live="polite">Ready to discover a Hearth site.</div>
+          <pre id="receiptPreview" style="white-space:pre-wrap;font-size:11px;max-height:260px;overflow:auto"></pre>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

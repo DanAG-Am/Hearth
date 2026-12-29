@@ -1,0 +1,20 @@
+{
+  "hearth": "0.1",
+  "site": {
+    "name": "Juniper Library",
+    "url": "https://example.github.io/hearth/demos/library-room/",
+    "contact": "rooms@juniper.example"
+  },
+  "capabilities": [{
+    "id": "room-booking",
+    "description": "Reserve a public meeting room",
+    "inputs": { "date": "date", "time": "string", "group_size": "integer" },
+    "outputs": { "available": "boolean", "room": "string" },
+    "requires_confirmation": true
+  }],
+  "policy": {
+    "policy_file": ".well-known/hearth-policy.json",
+    "max_actions_per_visit": 3
+  },
+  "handoff": { "checkout": "https://example.github.io/hearth/demos/library-room/checkout.html" }
+}

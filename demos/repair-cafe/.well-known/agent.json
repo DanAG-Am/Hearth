@@ -1,0 +1,20 @@
+{
+  "hearth": "0.1",
+  "site": {
+    "name": "Second Wind Repair Cafe",
+    "url": "https://example.github.io/hearth/demos/repair-cafe/",
+    "contact": "bench@secondwind.example"
+  },
+  "capabilities": [{
+    "id": "repair-intake",
+    "description": "Request an estimate for a bike or laptop repair",
+    "inputs": { "device": "string", "issue": "string", "date": "date" },
+    "outputs": { "estimate_usd": "number", "intake_id": "string" },
+    "requires_confirmation": true
+  }],
+  "policy": {
+    "policy_file": ".well-known/hearth-policy.json",
+    "max_actions_per_visit": 3
+  },
+  "handoff": { "checkout": "https://example.github.io/hearth/demos/repair-cafe/checkout.html" }
+}

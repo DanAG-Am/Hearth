@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hearth message",
+  "type": "object",
+  "required": ["hearth", "type", "id", "in_reply_to", "capability", "payload"],
+  "properties": {
+    "hearth": {"const": "0.1"},
+    "type": {"enum": ["request", "quote", "confirm", "receipt", "error"]},
+    "id": {"type": "string", "format": "uuid"},
+    "in_reply_to": {"type": ["string", "null"], "format": "uuid"},
+    "capability": {"type": "string"},
+    "payload": {"type": "object"}
+  }
+}

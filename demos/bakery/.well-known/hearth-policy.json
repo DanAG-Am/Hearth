@@ -1,0 +1,8 @@
+{
+  "allowed_origins": ["*"],
+  "rate_limit": { "requests_per_minute": 10 },
+  "blocked_fields": ["email", "phone", "address"],
+  "hours": { "pickup": "Tue-Sun 08:00-16:00" },
+  "lead_time_days": 2,
+  "max_quote_age_seconds": 900
+}
