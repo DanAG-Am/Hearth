@@ -24,11 +24,7 @@ npm --version
 
 ### 1. Get the project
 
-If you already have the project folder, open a terminal in the repository root:
-
-```bash
-cd C:\Users\amilk\OneDrive\Escritorio\hearth
-```
+If you already have the project folder, open a terminal in the repository root.
 
 Or clone it after it is published on GitHub:
 
